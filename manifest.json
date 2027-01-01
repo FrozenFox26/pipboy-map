@@ -1,3 +1,4 @@
+
 {
   "name": "Pip-Boy Model 3000 X1",
   "version": "1.0.0",
@@ -5,8 +6,8 @@
   "description": "Vault 82 experimental cartographic interface.",
   "action": {
     "title": "Pip-Boy Map",
-    "icon": "/icon.svg",
-    "popover": "/",
+    "icon": "/pipboy-map/icon.svg",
+    "popover": "/pipboy-map/",
     "width": 1024,
     "height": 786
   }
