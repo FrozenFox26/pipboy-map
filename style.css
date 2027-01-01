@@ -1,0 +1,320 @@
+
+/* ==========================================
+   PIP-BOY MODEL 3000 X1
+   Frame and Map Display
+   ========================================== */
+
+/* CUSTOM FONTS */
+
+@font-face {
+    font-family: "Monofonto";
+    src: url("assets/fonts/Monofonto%20rg.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Agency FB";
+    src: url("assets/fonts/AgencyFB-Bold.ttf") format("truetype");
+    font-weight: bold;
+    font-style: normal;
+}
+
+/* GLOBAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #17130d;
+}
+
+body {
+    display: grid;
+    place-items: center;
+}
+
+#pipboy-container {
+    position: relative;
+    width: min(100vw, calc(100vh * 1.3028));
+    aspect-ratio: 1024 / 786;
+    overflow: hidden;
+}
+
+/* MAP DISPLAY */
+
+#map {
+    position: absolute;
+    left: 25%;
+    top: 12%;
+    width: 62.8906%;
+    height: 62.5954%;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 8% / 12%;
+    background: #17130d;
+}
+
+/* ==========================================
+   BOOT SCREEN
+   ========================================== */
+
+#boot-screen {
+    position: absolute;
+    left: 25%;
+    top: 12%;
+    width: 62.8906%;
+    height: 62.5954%;
+    z-index: 5;
+    border-radius: 8% / 12%;
+    overflow: hidden;
+    background: #17130d;
+    color: #b77d3c;
+    font-family: "Monofonto", "Courier New", monospace;
+    cursor: pointer;
+    opacity: 1;
+    transition: opacity 700ms ease;
+}
+
+#boot-screen.boot-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#boot-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+
+    /* Lower the entire startup layout */
+    padding: 12% 8% 8%;
+
+    font-family: "Monofonto", "Courier New", monospace;
+    font-size: clamp(7px, 1.05vw, 15px);
+}
+
+/* ROBCO INDUSTRIES - Agency FB ONLY */
+
+.boot-brand {
+    font-family: "Agency FB", sans-serif;
+    font-weight: bold;
+    font-size: 1.75em;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+}
+
+.boot-model {
+    margin-top: 7px;
+    font-family: "Monofonto", "Courier New", monospace;
+    font-size: 0.9em;
+    letter-spacing: 0.08em;
+}
+
+/* STARTUP MESSAGES */
+
+#boot-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    margin-top: 8%;
+    font-family: "Monofonto", "Courier New", monospace;
+}
+
+.boot-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+    white-space: nowrap;
+    animation: boot-appear 250ms ease;
+    font-family: "Monofonto", "Courier New", monospace;
+}
+
+.boot-label {
+    flex-shrink: 0;
+}
+
+.boot-leader {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    letter-spacing: 0.08em;
+}
+
+.boot-line .boot-status {
+    flex-shrink: 0;
+    float: none;
+    margin-left: 0;
+    font-family: "Monofonto", "Courier New", monospace;
+    font-size: inherit;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+/* DAMAGED SYSTEM STATUS COLOUR */
+
+#boot-messages .boot-line:nth-child(2) .boot-status,
+#boot-messages .boot-line:nth-child(3) .boot-status {
+    color: #d69a48;
+}
+
+/* READY MESSAGE */
+
+#boot-ready {
+    margin-top: auto;
+    font-family: "Monofonto", "Courier New", monospace;
+    font-size: 1.15em;
+    font-weight: bold;
+    opacity: 0;
+    transition: opacity 300ms ease;
+}
+
+#boot-ready.visible {
+    opacity: 1;
+}
+
+#boot-prompt {
+    margin-top: 5%;
+    font-family: "Monofonto", "Courier New", monospace;
+    font-size: 0.8em;
+    animation: boot-blink 1s steps(2, start) infinite;
+}
+
+/* ==========================================
+   CRT DISPLAY EFFECT
+   ========================================== */
+
+#crt-overlay {
+    position: absolute;
+    left: 25%;
+    top: 12%;
+    width: 62.8906%;
+    height: 62.5954%;
+    z-index: 8;
+    border-radius: 8% / 12%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Thicker CRT scanlines */
+
+#crt-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.18) 0px,
+        rgba(0, 0, 0, 0.18) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+
+    opacity: 0.75;
+}
+
+/* Vignette and subtle flicker */
+
+#crt-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(0, 0, 0, 0.18) 100%
+    );
+
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+    animation: crt-flicker 0.16s infinite;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+@keyframes boot-appear {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes boot-blink {
+    to {
+        visibility: hidden;
+    }
+}
+
+@keyframes crt-flicker {
+    0% {
+        opacity: 0.96;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.97;
+    }
+}
+
+/* ==========================================
+   PIP-BOY FRAME
+   ========================================== */
+
+#pipboy-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 10;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* LEAFLET */
+
+.leaflet-container {
+    background: #17130d;
+    font-family: "Monofonto", "Courier New", monospace;
+}
+
+.leaflet-control-zoom a {
+    background: #211b12 !important;
+    color: #d69a48 !important;
+    border-color: #8b6335 !important;
+}
+
+/* ==========================================
+   MAP SWITCH CLICKER
+   ========================================== */
+
+#map-switch {
+    position: absolute;
+    left: 13.5%;
+    top: 28.2%;
+    width: 7%;
+    height: 27%;
+    z-index: 20;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}

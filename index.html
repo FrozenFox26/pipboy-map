@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pip-Boy 3000 X1</title>
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="pipboy-container">
+
+        <div id="map"></div>
+
+        <!-- Pip-Boy startup screen -->
+
+        <div id="boot-screen">
+            <div id="boot-content">
+
+                <div class="boot-brand">ROBCO INDUSTRIES</div>
+                <div class="boot-model">PIP-BOY MODEL 3000 X1</div>
+
+                <div id="boot-messages"></div>
+
+                <div id="boot-ready">SYSTEM READY.</div>
+
+                <div id="boot-prompt">
+                    CLICK ANYWHERE TO SKIP_
+                </div>
+
+            </div>
+        </div>
+
+        <!-- CRT display overlay -->
+
+        <div id="crt-overlay"></div>
+
+        <!-- Physical clicker wheel -->
+
+        <button
+            id="map-switch"
+            type="button"
+            aria-label="Switch map"
+            title="Switch map"
+        ></button>
+
+        <!-- Pip-Boy frame artwork -->
+
+        <img
+            id="pipboy-frame"
+            src="assets/hud/pipboy-frame.png"
+            alt=""
+            draggable="false"
+        >
+
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
